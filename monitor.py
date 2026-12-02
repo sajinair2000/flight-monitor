@@ -9,7 +9,7 @@ else printed to the screen.
 
 Routes monitored (edit the ROUTES list below to add more):
   1. ORIGIN (default JFK,EWR) -> DEST (default BLR), DEPART to RETURN
-  2. EWR -> SJU, SJU_DEPART to SJU_RETURN, nonstop only, outbound departing
+  2. EWR -> SJU, Dec 18 to Dec 23 2026 (SJU_DEPART / SJU_RETURN), nonstop only, outbound departing
      EWR at 7 AM and return departing SJU at 1 PM
 
 Required env vars:
@@ -21,7 +21,7 @@ Optional env vars (route 1):
   DEST=BLR  DEPART=2027-01-01  RETURN=2027-01-10
 Optional env vars (route 2):
   SJU_ORIGIN=EWR  SJU_DEST=SJU
-  SJU_DEPART / SJU_RETURN  (default to the same dates as route 1)
+  SJU_DEPART=2026-12-18  SJU_RETURN=2026-12-23
   SJU_MAX_STOPS=0  (nonstop only by default)
   SJU_OUT_HOUR=7   (outbound must depart in this hour, 24h clock, local time)
   SJU_RET_HOUR=13  (return must depart in this hour, 24h clock, local time)
@@ -70,8 +70,8 @@ ROUTES = [
     {
         "origins": _airports(os.getenv("SJU_ORIGIN", "EWR")),
         "dest": os.getenv("SJU_DEST", "SJU").strip().upper(),
-        "depart": os.getenv("SJU_DEPART", DEPART),
-        "return": os.getenv("SJU_RETURN", RETURN),
+        "depart": os.getenv("SJU_DEPART", "2026-12-18"),
+        "return": os.getenv("SJU_RETURN", "2026-12-23"),
         "max_stops": int(os.getenv("SJU_MAX_STOPS", "0")),
         "out_hour": int(os.getenv("SJU_OUT_HOUR", "7")),
         "ret_hour": int(os.getenv("SJU_RET_HOUR", "13")),
